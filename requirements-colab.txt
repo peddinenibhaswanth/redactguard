@@ -3,7 +3,7 @@
 # reproducibility if you want to pin these outside Colab as well.
 transformers==4.44.0
 peft==0.12.0
-trl==0.9.6
+trl>=1.0  # scripts use processing_class/max_length, which do not exist in 0.9.x
 bitsandbytes==0.43.3
 accelerate==0.33.0
 datasets==2.20.0
