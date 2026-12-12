@@ -11,7 +11,8 @@ import os
 import uuid
 
 import filetype
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
+from starlette.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 
 from app.config import OUTPUT_DIR
@@ -49,7 +50,7 @@ def _validate_upload(filename: str, content: bytes) -> str:
 
 
 @app.post("/redact")
-async def redact_endpoint(file: UploadFile = File(...)):
+async def redact_endpoint(file: UploadFile = File(...), background_tasks: BackgroundTasks = None):
     content = await file.read()
     ext = _validate_upload(file.filename, content)
 
@@ -59,8 +60,17 @@ async def redact_endpoint(file: UploadFile = File(...)):
     with open(saved_path, "wb") as f:
         f.write(content)
 
-    final_state = run_pipeline(saved_path)
+    # run_pipeline is synchronous and takes minutes - calling it directly in
+    # the async handler blocks the event loop, so one in-flight redaction
+    # froze every other request including /health. The threadpool keeps the
+    # loop responsive; a real deployment would graduate to a task queue.
+    final_state = await run_in_threadpool(run_pipeline, saved_path)
     report = final_state["report"]
+
+    # Uploaded originals contain the very PII the tool exists to remove -
+    # they must not accumulate on disk. The redacted output stays available
+    # for download; the upload is deleted once the response is sent.
+    background_tasks.add_task(os.remove, saved_path)
 
     return {
         "report": report,
