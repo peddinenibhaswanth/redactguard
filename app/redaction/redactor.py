@@ -16,6 +16,31 @@ import pymupdf as fitz
 
 from app.detection.base import FlaggedSpan
 
+_PYMUPDF_VERSION_ENV = "REDACTGUARD_ALLOW_UNSUPPORTED_PYMUPDF"
+
+
+class UnsupportedPymupdfVersion(RuntimeError):
+    pass
+
+
+def assert_supported_pymupdf() -> None:
+    """pymupdf >= 2 rewrites redacted content streams with a shorter
+    positioning gap, so text after a redaction shifts left into the rectangle
+    zone - visually degraded output that also trips the geometric verifier
+    (see eval/results_v3_pymupdf2_diagnosis.md). Not a leak, but not
+    acceptable output; refuse rather than silently produce it. The override
+    exists for diagnosis only."""
+    import os
+    version_str = getattr(fitz, "__version__", None) or fitz.version[0]
+    major = int(str(version_str).split(".")[0])
+    if major >= 2 and os.getenv(_PYMUPDF_VERSION_ENV) != "1":
+        raise UnsupportedPymupdfVersion(
+            f"pymupdf {major}.x is not supported for redaction: post-redaction text "
+            "shifts into redaction rectangles (layout regression; see "
+            "eval/results_v3_pymupdf2_diagnosis.md). Install pymupdf>=1.24,<2.0 "
+            "or set REDACTGUARD_ALLOW_UNSUPPORTED_PYMUPDF=1 for diagnosis only."
+        )
+
 
 def redact_pdf(
     input_path: str,
@@ -24,6 +49,7 @@ def redact_pdf(
     simulate_failure: bool = False,
     bbox_padding: float = 0.0,
 ) -> None:
+    assert_supported_pymupdf()
     """bbox_padding grows each redaction rectangle by that many points on
     every side.
 
