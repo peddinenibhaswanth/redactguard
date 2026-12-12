@@ -4,7 +4,19 @@ first on Groq, and an unsupported-strict rejection falls back to non-strict
 rather than burning the provider chain."""
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 import app.llm_client as lc
+
+
+@pytest.fixture(autouse=True)
+def _fake_keys(monkeypatch):
+    """These tests exercise config wiring, not key handling - but the key
+    guard fires before the mocked provider constructor is reached. Without
+    this the suite only passes on machines that happen to have keys in .env
+    (which is exactly why CI, keyless by design, failed)."""
+    monkeypatch.setattr(lc, "GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(lc, "GROQ_API_KEY", "test-key")
 
 
 def test_gemini_passes_schema_when_given():

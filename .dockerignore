@@ -1,0 +1,15 @@
+# never bake secrets or local environments into images
+.env
+.venv/
+venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# regenerable artifacts and local-only analysis
+outputs/
+data/synthetic_docs/
+data/labels/
+docs/
