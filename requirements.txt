@@ -2,6 +2,10 @@
 # separate (requirements-colab.txt) since that runs on Colab, not here.
 langgraph>=0.2.0
 langchain-core>=0.3.0
+# pymupdf capped below 2.0: 2.x rewrites redacted content streams with a shorter
+# positioning gap, shifting post-redaction text into redaction rectangles (layout
+# regression - see eval/results_v3_pymupdf2_diagnosis.md). A runtime guard refuses >= 2.
+# Exact tested pins: requirements.lock (see CONSTRAINTS.md).
 pymupdf>=1.24,<2.0
 python-docx>=1.1.0
 docx2pdf>=0.1.8

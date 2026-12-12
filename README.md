@@ -133,6 +133,16 @@ individual mismatched span texts. Logging the actual false positives and
 negatives per document is the natural next improvement, and would make the
 precision figure self-explanatory.
 
+## Dependency notes
+
+- **pymupdf is pinned below 2.0** (`pymupdf>=1.24,<2.0`): 2.x rewrites redacted
+  content streams so text after a redaction shifts into the redaction
+  rectangles - not a PII leak (verified with independent extraction), but
+  degraded output. The pipeline refuses pymupdf >= 2 at redaction time.
+  Evidence: `eval/results_v3_pymupdf2_diagnosis.md`; repro: `scripts/repro_pymupdf2_redaction.py`.
+- `requirements.lock` freezes the exact tested dependency set (see `CONSTRAINTS.md`).
+- Redacted outputs and reports are deleted after `OUTPUT_TTL_SECONDS` (default 1 hour).
+
 ## Quickstart
 
 ```bash

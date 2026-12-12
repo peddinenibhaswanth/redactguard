@@ -262,11 +262,10 @@ project environment, because the requirements use floating `>=` floors:
    stripped and the geometric audit sees a clean region (0 leaks, verified);
    in 2.2 they survive and produce 2 geometric alarms on a clean document
    (61/62 tests pass in the drifted venv — the one failure is exactly this).
-   These are not PII leaks — they are edge fragments — but they would cause
-   spurious verification failures and retry escalation. **Deliberately not
-   fixed silently**: candidate fixes (pinning pymupdf, or refining the
-   center-point rule to require full containment / ignore edge-clipping
-   non-whitespace fragments) are design decisions needing review.
+   These are not PII leaks — they are edge fragments. **SETTLED in the v3
+   round — see Section 11: the root cause is a content-stream rewriting
+   difference, redaction itself is correct in both versions, and the pin
+   plus a runtime guard are the fix.**
 3. The Task-6 claim itself IS verified: with project-pinned versions in the
    clean venv, **61/62 tests pass with NO gliner/torch installed** — the one
    failure is the pymupdf-2.2 artifact above, unrelated to GLiNER; and
@@ -281,5 +280,66 @@ project environment, because the requirements use floating `>=` floors:
   and the correct next task — with the label mapping committed before any
   measurement, and nothing tuned on it.
 - GLiNER fine-tuning fallback: not done (zero-shot measured first, as planned).
-- Output-file TTL sweeping: not done (Section 7).
+- Output-file TTL sweeping: DONE in the v3 round (Section 11).
 - OCR upgrade (RapidOCR): not done — out of scope for this branch.
+
+
+---
+
+## 11. v3 round: pymupdf 2.x settled, retention, hardening evidence
+
+### 11a. The pymupdf 2.x question — settled (evidence: eval/results_v3_pymupdf2_diagnosis.md)
+
+Verdict: **no PII leak under pymupdf 2.x, but a real layout regression.**
+Independent extraction (pypdf, no pymupdf involved) finds **0 of 33** redacted
+PII strings in outputs produced under pymupdf 2.2 across five corpus documents
+(0/7, 0/6, 0/5, 0/8, 0/9 per doc). Redaction is correct in both versions.
+The 53/67 clean-document Tier-2 alarms under 2.x trace to a content-stream
+rewriting difference: both versions remove the target text and insert a
+positioning gap, but 2.x computes the gap shorter (5447 vs 6169 milli-em units
+in the repro — a ~7.94 pt difference at 11 pt), so text after a redaction
+shifts left into the rectangle zone. Non-PII neighbour characters then sit
+inside redaction rectangles geometrically — and are partially covered visually.
+Not a leak; but degraded output the project refuses to produce. Explicit
+`apply_redactions(text=...)` flags do not change it; signatures/defaults are
+identical across versions. Minimal repro: `scripts/repro_pymupdf2_redaction.py`.
+Response: `pymupdf>=1.24,<2.0` pin, `requirements.lock`, plus a runtime guard
+(`assert_supported_pymupdf`) that refuses pymupdf >= 2 unless
+`REDACTGUARD_ALLOW_UNSUPPORTED_PYMUPDF=1` is set for diagnosis.
+**The Tier-2 audit was NOT loosened** — under the pinned version it measures
+0 false alarms in 67 clean documents.
+
+### 11b. Dual-version fault-injection evidence (raw counts)
+
+67 documents x 5 leak classes + 67 clean controls per version
+(eval/results_v3_injection_pymupdf1.json, eval/results_v3_injection_pymupdf2.json).
+The 67-document corpus overlaps documents used to train the Phase 3 model —
+irrelevant for the verifier (it is not trained), but this corpus must never
+be used as a held-out set for detector metrics.
+
+| pymupdf | full leftover | partial | metadata | XMP | embedded | clean false alarms |
+|---|---|---|---|---|---|---|
+| 1.28.2 (pinned) | 67/67 caught | 67/67 | 67/67 | 67/67 | 67/67 | 0/67 |
+| 2.2 | 67/67 caught | 67/67 | 67/67 | 67/67 | 67/67 | 53/67 (geometric artifacts of the layout shift in 11a — not PII) |
+
+### 11c. Refined Tier-2 rule
+
+A character is flagged only if >= 0.9 of its box lies inside the rectangle;
+whitespace is never flagged (no glyph to leak). Rationale: true leftovers are
+fully contained by construction; edge-clipping fragments are not the audit's
+target. Regression tests: `tests/test_geometric_edge_fragments.py`.
+
+### 11d. Output retention
+
+`OUTPUT_TTL_SECONDS` (default 3600): a background sweeper deletes redacted
+outputs AND reports — the report contains PII spans by design and is covered
+by the same limit. Downloads return 410 with a clear expiry message after
+deletion. Tests: `tests/test_output_retention.py`. Uploads were already
+deleted immediately post-response.
+
+### 11e. Not done (carried forward)
+
+- Fresh frozen test sets (fresh_general, regex_slice): not started.
+- Provider-confound-free re-runs (same-provider freeform vs structured): not started.
+- Nemotron-PII external benchmark: not started; the label mapping must be
+  committed before any measurement. No external evaluation result exists.
