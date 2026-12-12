@@ -3,7 +3,7 @@ gating. The invariant under test is fail-safe degradation: a checksum failure
 or missing context must NEVER drop a match - it is still redacted, just at
 low confidence with needs_human_review=True."""
 import pymupdf
-import pytest
+
 
 from app.detection.regex_detector import (
     detect_regex_spans,

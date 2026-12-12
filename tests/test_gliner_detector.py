@@ -42,7 +42,7 @@ def patch_model(monkeypatch):
 def test_contract_offsets_categories_confidence(patch_model):
     text = "The loan was approved by Rajesh Mehta on Monday."
     start = text.index("Rajesh Mehta")
-    fake = patch_model([{"start": start, "end": start + len("Rajesh Mehta"), "label": "person", "score": 0.97}])
+    patch_model([{"start": start, "end": start + len("Rajesh Mehta"), "label": "person", "score": 0.97}])
 
     flagged = gd.detect_gliner_spans(_fake_doc(text), already_found=[])
 

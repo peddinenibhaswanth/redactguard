@@ -97,7 +97,7 @@ def run_case(doc_id, text, label, leak_class, out_dir):
         if leak_class == "partial_leftover":
             if target is None:
                 return None  # doc has no multi-word span - cannot inject this class
-            rect_entry = next(r for r in rects if r["bbox"] == target.bbox or pymupdf.Rect(r["bbox"]).intersects(pymupdf.Rect(target.bbox)))
+            rect_entry = next(r for r in rects if r["bbox"] == target.bbox or fitz.Rect(r["bbox"]).intersects(fitz.Rect(target.bbox)))
             doc = fitz.open(redacted_path)
             page = doc[rect_entry["page_num"]]
             rect = fitz.Rect(rect_entry["bbox"])

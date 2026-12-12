@@ -3,7 +3,6 @@ tool exists to remove) must be deleted after the response is sent, while the
 redacted output stays downloadable. Tests mock the pipeline itself - what is
 under test is the retention behaviour, not detection."""
 import os
-from unittest.mock import patch
 
 import pymupdf
 import pytest
@@ -11,11 +10,9 @@ from fastapi.testclient import TestClient
 
 import app.api as api_module
 
-
 @pytest.fixture
 def client():
     return TestClient(api_module.app)
-
 
 def _tiny_pdf_bytes():
     doc = pymupdf.open()
@@ -24,7 +21,6 @@ def _tiny_pdf_bytes():
     data = doc.tobytes()
     doc.close()
     return data
-
 
 def test_upload_deleted_and_output_downloadable(client, tmp_path, monkeypatch):
     """run_pipeline is faked to produce a real output file; the test then

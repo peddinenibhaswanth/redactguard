@@ -3,7 +3,7 @@
 and asserts the verifier catches it; the clean-document test asserts no tier
 false-alarms on a properly redacted file."""
 import pymupdf
-import pytest
+
 
 from app.detection.base import FlaggedSpan, build_page_text_index, merge_bbox, spans_covering_range
 from app.extraction.pdf_extractor import extract_pdf
