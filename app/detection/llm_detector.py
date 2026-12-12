@@ -13,7 +13,7 @@ rather than sent whole.
 import json
 from typing import List
 
-from app.config import CONFIDENCE_THRESHOLD, LLM_DETECTOR_PROVIDER
+from app.config import CONFIDENCE_THRESHOLD, LLM_DETECTOR_PROVIDER, LLM_STRUCTURED_OUTPUT
 from app.detection.base import FlaggedSpan, build_page_text_index, map_results_to_flagged
 from app.extraction.base import ExtractedDocument, TextSpan
 from app.llm_client import call_llm, strip_fences
@@ -30,17 +30,53 @@ worse than over-flagging - a human will review low-confidence flags.
 
 Examples:
 Text: "The loan was approved by Rajesh Mehta on behalf of the board."
-Output: [{"text": "Rajesh Mehta", "category": "name", "confidence": 0.95}]
+Output: {"items": [{"text": "Rajesh Mehta", "category": "name", "confidence": 0.95}]}
 
 Text: "The property was transferred to the promoter's spouse last year."
-Output: [{"text": "the promoter's spouse", "category": "indirect_reference", "confidence": 0.6}]
+Output: {"items": [{"text": "the promoter's spouse", "category": "indirect_reference", "confidence": 0.6}]}
 
 Text: "Payment is due within 30 days of invoice."
-Output: []
+Output: {"items": []}
 
-Return ONLY a JSON array, no prose, no markdown fences:
-[{"text": "...", "category": "name|address|indirect_reference|other", "confidence": 0.0-1.0}]
+Return the detected spans as JSON conforming to the required schema.
+Categories: name | address | indirect_reference | other. Confidence: 0.0-1.0.
 """
+
+# Schema passed to providers for constrained decoding. Both Gemini
+# (response_json_schema) and Groq (strict json_schema mode) guarantee the
+# response conforms - which is what deletes the malformed-JSON failure class
+# outright rather than retrying it. Object root with an "items" array
+# because OpenAI-style structured outputs require an object root.
+PII_RESPONSE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string"},
+                    "category": {"type": "string", "enum": ["name", "address", "indirect_reference", "other"]},
+                    "confidence": {"type": "number"},
+                },
+                "required": ["text", "category", "confidence"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["items"],
+    "additionalProperties": False,
+}
+
+
+def _extract_items(parsed) -> list | None:
+    """Unwraps the schema-enforced object shape; tolerates a bare array so
+    providers without schema enforcement (openai_compat) keep working."""
+    if isinstance(parsed, dict) and isinstance(parsed.get("items"), list):
+        return parsed["items"]
+    if isinstance(parsed, list):
+        return parsed
+    return None
 
 MAX_CHUNK_CHARS = 3000
 CHUNK_OVERLAP = 200
@@ -61,23 +97,36 @@ def _chunk_text(text: str, max_chars: int = MAX_CHUNK_CHARS, overlap: int = CHUN
 
 
 def _parse_json_with_retry(raw: str, prompt: str, provider: str) -> list:
+    """Safety net beneath schema-constrained decoding. With constrained
+    output this should never fire - the print statements doubling as
+    evidence: any appearance in eval logs means a provider broke its
+    schema guarantee, which is itself a finding worth measuring."""
     cleaned = strip_fences(raw)
     try:
-        return json.loads(cleaned)
+        items = _extract_items(json.loads(cleaned))
+        if items is not None:
+            return items
     except json.JSONDecodeError:
         pass
 
     retry_prompt = prompt + "\n\nYour previous response was not valid JSON. Return valid JSON only."
     try:
-        retry_raw = call_llm(retry_prompt, SYSTEM_PROMPT, provider)
-        return json.loads(strip_fences(retry_raw))
+        retry_raw = call_llm(retry_prompt, SYSTEM_PROMPT, provider, json_schema=PII_RESPONSE_SCHEMA if LLM_STRUCTURED_OUTPUT else None)
+        items = _extract_items(json.loads(strip_fences(retry_raw)))
+        if items is not None:
+            return items
+        # NOTE: response content is deliberately NOT logged - it is the
+        # model's list of detected PII, and writing PII into logs recreates
+        # the leak this tool exists to prevent. Length and shape only.
+        print(f"[llm_detector] schema-shaped but unexpected JSON after retry (len={len(retry_raw)})")
+        return []
     except json.JSONDecodeError:
         # Log it. Returning [] silently makes a chunk with unparseable output
         # indistinguishable from a chunk that genuinely contained no PII - a
         # 67-document eval scored recall 0.43 on one batch before this was
         # visible, and the cause looked like bad data rather than a failed
         # API call.
-        print(f"[llm_detector] unparseable JSON after retry, treating chunk as empty: {retry_raw[:120]!r}")
+        print(f"[llm_detector] unparseable JSON after retry, treating chunk as empty (len={len(retry_raw)})")
         return []
     except Exception as e:
         print(f"[llm_detector] retry call failed, treating chunk as empty: {e}")
@@ -100,15 +149,13 @@ def detect_sensitive_spans(
     for chunk in chunks:
         prompt = f'Document excerpt:\n"""\n{chunk}\n"""'
         try:
-            raw = call_llm(prompt, SYSTEM_PROMPT, provider)
+            raw = call_llm(prompt, SYSTEM_PROMPT, provider, json_schema=PII_RESPONSE_SCHEMA if LLM_STRUCTURED_OUTPUT else None)
         except Exception as e:
             failed_chunks += 1
             print(f"[llm_detector] every provider failed on a chunk: {e}")
             continue
 
         parsed = _parse_json_with_retry(raw, prompt, provider)
-        if not isinstance(parsed, list):
-            continue
 
         for item in parsed:
             if not isinstance(item, dict) or not isinstance(item.get("text"), str) or not item["text"].strip():
