@@ -55,3 +55,6 @@ data/heldout_docs/*
 data/heldout_labels/*
 !data/heldout_docs/.gitkeep
 !data/heldout_labels/.gitkeep
+
+# agent-tooling guidance - local only, its docs/ references are git-excluded
+AGENTS.md
