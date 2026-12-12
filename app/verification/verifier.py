@@ -75,7 +75,6 @@ def _audit_redaction_regions(output_path: str, redaction_rects: List[dict]) -> L
                     for span in line.get("spans", []):
                         for ch in span.get("chars", []):
                             c = fitz.Rect(ch["bbox"])
-                            centre = fitz.Point((c.x0 + c.x1) / 2, (c.y0 + c.y1) / 2)
                             if not ch["c"].strip():
                                 continue  # whitespace has no glyph - cannot visually leak
                             for rect in rects:

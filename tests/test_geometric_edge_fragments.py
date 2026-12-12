@@ -43,7 +43,7 @@ def test_edge_clipping_neighbor_fragment_is_not_a_leak(tmp_path):
     doc.saveIncr()
     doc.close()
     result = verify_redaction(out_path, [PII_TEXT], redaction_rects=rects)
-    edge_leaks = [l for l in result["geometric_leaks"] if l["char"] == "x"]
+    edge_leaks = [leak for leak in result["geometric_leaks"] if leak["char"] == "x"]
     assert edge_leaks == [], f"edge-clipping fragment falsely flagged: {edge_leaks}"
 
 
@@ -59,4 +59,4 @@ def test_fully_contained_leftover_is_still_caught(tmp_path):
     doc.close()
     result = verify_redaction(out_path, [PII_TEXT], redaction_rects=rects)
     assert result["geometric_leaks"], "fully-contained leftover NOT caught - audit too loose"
-    assert all(l.get("overlap", 1.0) >= 0.9 for l in result["geometric_leaks"])
+    assert all(leak.get("overlap", 1.0) >= 0.9 for leak in result["geometric_leaks"])

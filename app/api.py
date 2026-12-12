@@ -7,7 +7,9 @@ sniffing (not just trusting the client-supplied extension/content-type),
 plus a size cap - a project about handling sensitive documents safely should
 not itself accept arbitrary unchecked file uploads.
 """
+import asyncio
 import os
+import time
 import uuid
 
 import filetype
@@ -27,6 +29,47 @@ ALLOWED_MIME_KINDS = {
     ".docx": {"docx", "zip"},  # docx files are zip containers; filetype often reports "zip"
 }
 UPLOAD_DIR = os.path.join(OUTPUT_DIR, "uploads")
+
+# Output retention: redacted PDFs and reports (the report intentionally
+# contains PII spans for human review) must not accumulate on disk either.
+# Files older than OUTPUT_TTL_SECONDS are deleted by a background sweeper;
+# the download link works until then and returns 410 with a clear expiry
+# message afterwards.
+OUTPUT_TTL_SECONDS = int(os.getenv("OUTPUT_TTL_SECONDS", "3600"))
+SWEEP_INTERVAL_SECONDS = int(os.getenv("SWEEP_INTERVAL_SECONDS", "300"))
+
+
+def sweep_outputs(now: float = None) -> list:
+    """Delete files in OUTPUT_DIR (and orphaned uploads) older than the TTL.
+    Returns the list of deleted paths. Exposed for tests; the running server
+    calls it on a timer."""
+    now = now if now is not None else time.time()
+    deleted = []
+    for root in (OUTPUT_DIR, UPLOAD_DIR):
+        if not os.path.isdir(root):
+            continue
+        for name in os.listdir(root):
+            path = os.path.join(root, name)
+            if not os.path.isfile(path):
+                continue
+            if now - os.path.getmtime(path) > OUTPUT_TTL_SECONDS:
+                os.remove(path)
+                deleted.append(path)
+    return deleted
+
+
+async def _sweeper_loop():
+    while True:
+        await asyncio.sleep(SWEEP_INTERVAL_SECONDS)
+        try:
+            sweep_outputs()
+        except OSError:
+            pass  # a file being written right now - next pass will get it
+
+
+@app.on_event("startup")
+async def _start_sweeper():
+    asyncio.create_task(_sweeper_loop())
 
 
 def _validate_upload(filename: str, content: bytes) -> str:
@@ -83,7 +126,11 @@ async def download_endpoint(filename: str):
     safe_name = os.path.basename(filename)  # strip any path traversal attempt
     path = os.path.join(OUTPUT_DIR, safe_name)
     if not os.path.isfile(path):
-        raise HTTPException(404, "File not found.")
+        raise HTTPException(
+            410,
+            f"File expired or never existed. Redacted outputs and reports are deleted "
+            f"{OUTPUT_TTL_SECONDS} seconds after creation; please re-submit the document.",
+        )
     return FileResponse(path, media_type="application/pdf", filename=safe_name)
 
 

@@ -1,0 +1,5606 @@
+{
+  "timestamp": "2026-12-12T15:34:55",
+  "docs_dir": "data/synthetic_docs",
+  "n_documents": 67,
+  "seconds_total": 175.6,
+  "summary": {
+    "full_leftover": {
+      "n_injected": 67,
+      "n_caught": 67,
+      "n_missed": 0,
+      "missed_cases": []
+    },
+    "partial_leftover": {
+      "n_injected": 67,
+      "n_caught": 67,
+      "n_missed": 0,
+      "missed_cases": []
+    },
+    "metadata_leak": {
+      "n_injected": 67,
+      "n_caught": 67,
+      "n_missed": 0,
+      "missed_cases": []
+    },
+    "xmp_leak": {
+      "n_injected": 67,
+      "n_caught": 67,
+      "n_missed": 0,
+      "missed_cases": []
+    },
+    "embedded_file": {
+      "n_injected": 67,
+      "n_caught": 67,
+      "n_missed": 0,
+      "missed_cases": []
+    },
+    "clean": {
+      "n_clean": 67,
+      "n_false_alarms": 0,
+      "false_alarm_details": []
+    }
+  },
+  "cases": [
+    {
+      "doc_id": "doc_000",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 134,
+      "metadata_leak_kinds": [],
+      "leftover_count": 5
+    },
+    {
+      "doc_id": "doc_000",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_000",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Mishra'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_000",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Mishra'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_000",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Mishra'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_000",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_001",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 309,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_001",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_001",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_001",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_001",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_001",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_002",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 142,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_002",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_002",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kapoor'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_002",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kapoor'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_002",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kapoor'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_002",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_003",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 123,
+      "metadata_leak_kinds": [],
+      "leftover_count": 5
+    },
+    {
+      "doc_id": "doc_003",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_003",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_003",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_003",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_003",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_004",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 158,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_004",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_004",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Mishra'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_004",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Mishra'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_004",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Mishra'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_004",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_005",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 344,
+      "metadata_leak_kinds": [],
+      "leftover_count": 9
+    },
+    {
+      "doc_id": "doc_005",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arvind' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 6,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_005",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arvind Kapoor'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_005",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arvind Kapoor'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_005",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arvind Kapoor'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_005",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_006",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 274,
+      "metadata_leak_kinds": [],
+      "leftover_count": 5
+    },
+    {
+      "doc_id": "doc_006",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Ramesh' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 6,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_006",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Ramesh K. Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_006",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Ramesh K. Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_006",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Ramesh K. Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_006",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_007",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 335,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_007",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arjun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 5,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_007",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_007",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_007",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_007",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_008",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 267,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_008",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_008",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_008",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_008",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_008",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_009",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 152,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_009",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Mr.' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 3,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_009",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_009",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_009",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_009",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_010",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 291,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_010",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arjun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 5,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_010",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_010",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_010",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_010",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_011",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 260,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_011",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_011",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_011",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_011",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_011",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_012",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 138,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_012",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_012",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_012",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_012",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_012",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_013",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 132,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_013",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_013",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_013",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_013",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_013",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_014",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 116,
+      "metadata_leak_kinds": [],
+      "leftover_count": 5
+    },
+    {
+      "doc_id": "doc_014",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_014",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_014",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_014",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_014",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_015",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 169,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_015",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_015",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_015",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_015",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_015",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_016",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 329,
+      "metadata_leak_kinds": [],
+      "leftover_count": 9
+    },
+    {
+      "doc_id": "doc_016",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_016",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_016",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_016",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_016",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_017",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 193,
+      "metadata_leak_kinds": [],
+      "leftover_count": 9
+    },
+    {
+      "doc_id": "doc_017",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_017",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_017",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_017",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_017",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_018",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 296,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_018",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Mr.' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 3,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_018",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Mr. Rajeshwar Sundaram'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_018",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Mr. Rajeshwar Sundaram'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_018",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Mr. Rajeshwar Sundaram'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_018",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_020",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 129,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_020",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_020",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_020",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_020",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_020",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_021",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 251,
+      "metadata_leak_kinds": [],
+      "leftover_count": 5
+    },
+    {
+      "doc_id": "doc_021",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_021",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_021",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_021",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_021",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_022",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 304,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_022",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Mr.' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 3,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_022",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_022",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_022",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_022",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_023",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 138,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_023",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Mr.' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 3,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_023",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_023",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_023",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_023",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_024",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 130,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_024",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Ramesh' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 6,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_024",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Ramesh K. Gupta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_024",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Ramesh K. Gupta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_024",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Ramesh K. Gupta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_024",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_025",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 263,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_025",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_025",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_025",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_025",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_025",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_026",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 275,
+      "metadata_leak_kinds": [],
+      "leftover_count": 9
+    },
+    {
+      "doc_id": "doc_026",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_026",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_026",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_026",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_026",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_027",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 133,
+      "metadata_leak_kinds": [],
+      "leftover_count": 5
+    },
+    {
+      "doc_id": "doc_027",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Anil' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_027",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Anil Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_027",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Anil Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_027",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Anil Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_027",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_028",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 156,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_028",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Mr.' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 3,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_028",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_028",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_028",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_028",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_029",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 156,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_029",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_029",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_029",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_029",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_029",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_030",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 139,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_030",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_030",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_030",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_030",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_030",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_031",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 180,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_031",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arjun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 5,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_031",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_031",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_031",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_031",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_032",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 328,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_032",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_032",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_032",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_032",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_032",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_034",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 404,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_034",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_034",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_034",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_034",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_034",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_035",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 139,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_035",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Mr.' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 3,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_035",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_035",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_035",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_035",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_036",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 242,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_036",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_036",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_036",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_036",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_036",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_038",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 158,
+      "metadata_leak_kinds": [],
+      "leftover_count": 9
+    },
+    {
+      "doc_id": "doc_038",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_038",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_038",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_038",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_038",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_039",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 126,
+      "metadata_leak_kinds": [],
+      "leftover_count": 5
+    },
+    {
+      "doc_id": "doc_039",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Ravindra' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 8,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_039",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Ravindra K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_039",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Ravindra K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_039",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Ravindra K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_039",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_040",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 296,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_040",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_040",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_040",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_040",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_040",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_041",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 323,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_041",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_041",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_041",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_041",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_041",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_042",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 425,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_042",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Anil' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_042",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Anil Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_042",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Anil Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_042",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Anil Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_042",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_043",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 301,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_043",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Mr.' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 3,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_043",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_043",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_043",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_043",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_044",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 148,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_044",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_044",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_044",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_044",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_044",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_045",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 136,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_045",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_045",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_045",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_045",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_045",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_046",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 194,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_046",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_046",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Mishra'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_046",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Mishra'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_046",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Mishra'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_046",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_047",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 447,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_047",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_047",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_047",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_047",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_047",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_048",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 251,
+      "metadata_leak_kinds": [],
+      "leftover_count": 5
+    },
+    {
+      "doc_id": "doc_048",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_048",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_048",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_048",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_048",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_049",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 314,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_049",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_049",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_049",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_049",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Patel'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_049",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_050",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 159,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_050",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_050",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_050",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_050",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Verma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_050",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_051",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 267,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_051",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_051",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_051",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_051",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_051",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_052",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 292,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_052",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arvind' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 6,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_052",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arvind K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_052",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arvind K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_052",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arvind K. Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_052",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_053",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 263,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_053",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_053",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_053",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_053",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_053",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_054",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 277,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_054",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_054",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_054",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_054",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_054",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_055",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 122,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_055",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Mr.' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 3,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_055",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_055",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_055",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Mr. Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_055",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_056",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 244,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_056",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arjun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 5,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_056",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_056",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_056",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_056",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_057",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 294,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_057",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Ramesh' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 6,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_057",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Ramesh Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_057",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Ramesh Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_057",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Ramesh Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_057",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_058",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 405,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_058",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_058",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_058",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_058",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_058",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_059",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 423,
+      "metadata_leak_kinds": [],
+      "leftover_count": 9
+    },
+    {
+      "doc_id": "doc_059",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arjun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 5,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_059",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_059",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_059",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arjun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_059",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_060",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 133,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_060",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_060",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_060",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_060",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_060",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_061",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 302,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_061",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_061",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_061",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_061",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_061",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_062",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 432,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_062",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_062",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_062",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_062",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_062",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_063",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 575,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_063",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Anand' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 5,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_063",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Anand Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_063",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Anand Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_063",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Anand Kumar Sharma'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_063",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_064",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 329,
+      "metadata_leak_kinds": [],
+      "leftover_count": 7
+    },
+    {
+      "doc_id": "doc_064",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_064",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_064",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_064",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_064",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_065",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 310,
+      "metadata_leak_kinds": [],
+      "leftover_count": 10
+    },
+    {
+      "doc_id": "doc_065",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Mr.' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 3,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_065",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Mr. Arvind Kumar'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_065",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Mr. Arvind Kumar'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_065",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Mr. Arvind Kumar'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_065",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_066",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 108,
+      "metadata_leak_kinds": [],
+      "leftover_count": 5
+    },
+    {
+      "doc_id": "doc_066",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_066",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_066",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_066",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_066",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_067",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 306,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_067",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_067",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_067",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_067",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Singh'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_067",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_068",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 662,
+      "metadata_leak_kinds": [],
+      "leftover_count": 8
+    },
+    {
+      "doc_id": "doc_068",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Arun' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 4,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_068",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Arun Kumar Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_068",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Arun Kumar Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_068",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Arun Kumar Mehta'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_068",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_069",
+      "leak_class": "full_leftover",
+      "injected": "visual-only overlay for all ground-truth spans",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier1_string_diff",
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 115,
+      "metadata_leak_kinds": [],
+      "leftover_count": 6
+    },
+    {
+      "doc_id": "doc_069",
+      "leak_class": "partial_leftover",
+      "injected": "re-inserted 'Ananya' inside the redaction rectangle",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier2_geometric"
+      ],
+      "geometric_leak_count": 6,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_069",
+      "leak_class": "metadata_leak",
+      "injected": "author metadata set to 'Ananya Rao'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "metadata[author]"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_069",
+      "leak_class": "xmp_leak",
+      "injected": "XMP creator set to 'Ananya Rao'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "xmp_metadata"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_069",
+      "leak_class": "embedded_file",
+      "injected": "embedded file containing 'Ananya Rao'",
+      "passed": false,
+      "caught": true,
+      "tiers_caught": [
+        "tier3_channel"
+      ],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [
+        "embedded_files"
+      ],
+      "leftover_count": 0
+    },
+    {
+      "doc_id": "doc_069",
+      "leak_class": "clean",
+      "injected": "",
+      "passed": true,
+      "caught": false,
+      "tiers_caught": [],
+      "geometric_leak_count": 0,
+      "metadata_leak_kinds": [],
+      "leftover_count": 0
+    }
+  ]
+}
