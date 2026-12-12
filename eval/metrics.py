@@ -25,7 +25,12 @@ def char_overlap_ratio(pred: Span, gt: Span) -> float:
     return overlap / shorter
 
 
-def match_spans(predicted: List[Span], ground_truth: List[Span], overlap_threshold: float = 0.5) -> dict:
+def match_spans_detailed(predicted: List[Span], ground_truth: List[Span], overlap_threshold: float = 0.5) -> dict:
+    """Same matching as match_spans but also returns the unmatched spans
+    themselves. Knowing WHICH texts were false positives / false negatives
+    is how every past eval bug was actually diagnosed (the 0.43-recall
+    quota collapse looked like a detection problem until someone read the
+    failures) - counts alone hide the failure mode."""
     matched_gt_idx = set()
     matched_pred_idx = set()
 
@@ -41,7 +46,18 @@ def match_spans(predicted: List[Span], ground_truth: List[Span], overlap_thresho
     tp = len(matched_pred_idx)
     fp = len(predicted) - tp
     fn = len(ground_truth) - len(matched_gt_idx)
-    return {"tp": tp, "fp": fp, "fn": fn}
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "fp_texts": [p["text"] for pi, p in enumerate(predicted) if pi not in matched_pred_idx],
+        "fn_texts": [g["text"] for gi, g in enumerate(ground_truth) if gi not in matched_gt_idx],
+    }
+
+
+def match_spans(predicted: List[Span], ground_truth: List[Span], overlap_threshold: float = 0.5) -> dict:
+    detailed = match_spans_detailed(predicted, ground_truth, overlap_threshold)
+    return {"tp": detailed["tp"], "fp": detailed["fp"], "fn": detailed["fn"]}
 
 
 def precision_recall_f1(tp: int, fp: int, fn: int) -> dict:

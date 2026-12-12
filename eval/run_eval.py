@@ -30,7 +30,7 @@ from app.extraction.base import ExtractedDocument, TextSpan
 from app.extraction.pdf_extractor import extract_pdf
 from app.redaction.redactor import redact_pdf
 from app.verification.verifier import verify_redaction
-from eval.metrics import human_review_rate, match_spans, precision_recall_f1, verification_catch_rate
+from eval.metrics import human_review_rate, match_spans_detailed, precision_recall_f1, verification_catch_rate
 
 DATA_DOCS_DIR = "data/synthetic_docs"
 DATA_LABELS_DIR = "data/labels"
@@ -52,18 +52,36 @@ def _text_to_fake_document(text: str, doc_id: str) -> ExtractedDocument:
 
 
 def _predicted_spans_with_offsets(text: str, flagged: list) -> list:
+    """Derives char offsets from each span's bbox rather than re-searching the
+    text. In this harness `_text_to_fake_document` stores each word's true
+    character offsets in its bbox x-coordinates, and detectors merge covering
+    word bboxes - so bbox[0]/bbox[2] already ARE the correct offsets for the
+    exact occurrence that was flagged.
+
+    The previous implementation used text.find(span.text) for every span,
+    which always returns the FIRST occurrence: a name correctly redacted
+    three times produced three identical offsets - one true positive plus
+    two phantom false positives piled at the first occurrence's position,
+    understating measured precision."""
     predicted = []
+    seen = set()
     for span in flagged:
-        idx = text.find(span.text)
-        if idx == -1:
+        start, end = int(span.bbox[0]), int(span.bbox[2])
+        if start < 0 or end > len(text) or start >= end:
             continue
+        # Overlapping LLM chunks can flag the same occurrence twice. In
+        # production that redacts the same pixels once - harmless - so the
+        # harness must not score the duplicate as a second prediction.
+        if (start, end) in seen:
+            continue
+        seen.add((start, end))
         predicted.append(
             {
                 "text": span.text,
                 "category": span.category,
                 "confidence": span.confidence,
-                "start_char": idx,
-                "end_char": idx + len(span.text),
+                "start_char": start,
+                "end_char": end,
             }
         )
     return predicted
@@ -79,6 +97,10 @@ def _get_detector(name: str):
         from app.detection.local_model_detector import detect_local_model_spans
 
         return detect_local_model_spans
+    if name == "gliner":
+        from app.detection.gliner_detector import detect_gliner_spans
+
+        return detect_gliner_spans
     raise ValueError(f"unknown detector {name!r}")
 
 
@@ -108,7 +130,7 @@ def run_detection_eval(
         predicted = _predicted_spans_with_offsets(text, flagged)
         ground_truth = label["ground_truth_spans"]
 
-        match_result = match_spans(predicted, ground_truth)
+        match_result = match_spans_detailed(predicted, ground_truth)
         all_tp += match_result["tp"]
         all_fp += match_result["fp"]
         all_fn += match_result["fn"]
@@ -224,7 +246,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None, help="Cap number of docs (for a quick smoke run).")
     parser.add_argument(
-        "--detector", default="api", choices=["api", "local"],
+        "--detector", default="api", choices=["api", "local", "gliner"],
         help="Context detector to pair with regex: 'api' = Gemini/Groq (Phase 1), "
              "'local' = fine-tuned adapter (Phase 3).",
     )
@@ -244,7 +266,14 @@ def main():
              "corpus, so scoring a local adapter there measures memorisation.",
     )
     parser.add_argument("--labels-dir", default=DATA_LABELS_DIR)
+    parser.add_argument(
+        "--seed", type=int, default=42,
+        help="Seed for the verification pass's broken/clean sampling. Unseeded "
+             "randomness made broken-case counts vary run to run, so catch-rate "
+             "denominators were not comparable across experiments.",
+    )
     args = parser.parse_args()
+    random.seed(args.seed)
     results_path = args.out or RESULTS_PATH
     docs_dir, labels_dir = args.docs_dir, args.labels_dir
 
