@@ -1,0 +1,208 @@
+{
+  "timestamp": "2026-12-11T19:27:03",
+  "detector": "api",
+  "adapter_path": null,
+  "docs_dir": "data/heldout_docs",
+  "held_out_from_training": true,
+  "n_documents": 17,
+  "confidence_threshold": 0.7,
+  "detection": {
+    "precision": 0.7709923664122137,
+    "recall": 1.0,
+    "f1": 0.8706896551724138,
+    "tp": 101,
+    "fp": 30,
+    "fn": 0,
+    "human_review_rate": 0.4117647058823529
+  },
+  "detection_seconds_total": 382.4,
+  "detection_seconds_per_doc": 22.49,
+  "verification": {
+    "verification_catch_rate": 1.0,
+    "false_alarm_rate": 0.0,
+    "broken_cases": 5,
+    "clean_cases": 12
+  },
+  "per_doc_detection": [
+    {
+      "doc_id": "doc_000",
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "fp_texts": [
+        "the promoter\u2019s spouse"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_001",
+      "tp": 6,
+      "fp": 2,
+      "fn": 0,
+      "fp_texts": [
+        "Plot No. 27, Greenfield Estate, Hyderabad 500084",
+        "any related party"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_002",
+      "tp": 6,
+      "fp": 2,
+      "fn": 0,
+      "fp_texts": [
+        "Arun Kumar Patel",
+        "Sunita R. Mehra"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_003",
+      "tp": 5,
+      "fp": 3,
+      "fn": 0,
+      "fp_texts": [
+        "Mr. Ramesh Sharma",
+        "the promoter",
+        "The promoter's spouse"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_004",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "fp_texts": [],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_005",
+      "tp": 6,
+      "fp": 3,
+      "fn": 0,
+      "fp_texts": [
+        "27 Oakwood Avenue, Delhi 110045",
+        "Mrs. Latha Reddy",
+        "his immediate family"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_006",
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "fp_texts": [
+        "The promoter's spouse"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_007",
+      "tp": 7,
+      "fp": 3,
+      "fn": 0,
+      "fp_texts": [
+        "Ms. Nisha Kapoor",
+        "45, Riverside Avenue, Bangalore - 560001",
+        "Mrs. Lata Rao"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_008",
+      "tp": 6,
+      "fp": 4,
+      "fn": 0,
+      "fp_texts": [
+        "Arun Kumar Sharma",
+        "the promoter's spouse",
+        "Leena Joshi",
+        "Leena Joshi"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_009",
+      "tp": 6,
+      "fp": 2,
+      "fn": 0,
+      "fp_texts": [
+        "Mr. Ramesh Chandra",
+        "His family members"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_010",
+      "tp": 6,
+      "fp": 3,
+      "fn": 0,
+      "fp_texts": [
+        "Arun Mehta",
+        "Plot No. 78, Emerald Towers, Block B, Delhi, 110025, India",
+        "Sonia Kapoor"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_011",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "fp_texts": [],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_012",
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "fp_texts": [
+        "Mr. Singhania"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_015",
+      "tp": 5,
+      "fp": 3,
+      "fn": 0,
+      "fp_texts": [
+        "Karan Mehta",
+        "promoter's spouse",
+        "Mrs. Leena Sharma"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_016",
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "fp_texts": [
+        "Suite 402, Emerald Plaza, 12th Avenue, Bangalore 560001, India"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_018",
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "fp_texts": [
+        "The promoter\u2019s spouse"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_019",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "fp_texts": [],
+      "fn_texts": []
+    }
+  ]
+}
