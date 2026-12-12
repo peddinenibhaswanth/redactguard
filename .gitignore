@@ -58,3 +58,15 @@ data/heldout_labels/*
 
 # agent-tooling guidance - local only, its docs/ references are git-excluded
 AGENTS.md
+
+# tool caches (currently self-ignored by nested .gitignore files the tools
+# create, which works but is implicit - make it explicit)
+.pytest_cache/
+.ruff_cache/
+
+# eval harness scratch - recreated on every eval/injection run, pure
+# intermediate artifacts (rendered PDFs); the evidence lives in
+# eval/results_*.json which stays tracked
+eval/_tmp_pdfs/
+eval/_tmp_injection/
+eval/_tmp_diag/
