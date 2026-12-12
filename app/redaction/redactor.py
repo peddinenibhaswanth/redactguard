@@ -36,6 +36,7 @@ def redact_pdf(
     leaving PII legible.
     """
     doc = fitz.open(input_path)
+    applied_rects = []
     for span in spans_to_redact:
         if span.page_num >= len(doc):
             continue
@@ -45,6 +46,7 @@ def redact_pdf(
             x0, y0 = x0 - bbox_padding, y0 - bbox_padding
             x1, y1 = x1 + bbox_padding, y1 + bbox_padding
         page.add_redact_annot((x0, y0, x1, y1), fill=(0, 0, 0))
+        applied_rects.append({"page_num": span.page_num, "bbox": (x0, y0, x1, y1)})
 
     if not simulate_failure:
         for page in doc:
@@ -62,8 +64,29 @@ def redact_pdf(
                 if annot.type[0] == 12:  # PDF_ANNOT_REDACT
                     page.delete_annot(annot)
 
+    # Non-text-layer leak channels. Text redaction means nothing if the same
+    # PII survives in the document metadata, XMP packet, embedded files, or
+    # bookmark titles - every professional redaction checker audits these
+    # channels, and a redactor that ignores them ships a false sense of
+    # privacy. Scrubbing always applies (even in simulate_failure mode, which
+    # simulates a *text-layer* bug only).
+    sensitive_texts = [s.text for s in spans_to_redact]
+    doc.set_metadata({})
+    try:
+        doc.del_xml_metadata()
+    except Exception:
+        pass
+    for name in list(doc.embfile_names()):
+        doc.embfile_del(name)
+    toc = doc.get_toc()
+    if toc:
+        kept = [e for e in toc if not any(t and t.lower() in str(e[1]).lower() for t in sensitive_texts)]
+        if len(kept) != len(toc):
+            doc.set_toc(kept)
+
     doc.save(output_path, garbage=4, deflate=True)
     doc.close()
+    return applied_rects
 
 
 if __name__ == "__main__":

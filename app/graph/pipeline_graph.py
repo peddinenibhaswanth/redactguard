@@ -35,6 +35,7 @@ class PipelineState(TypedDict):
     output_path: str
     verification_result: dict
     retry_count: int
+    redaction_rects: List[dict]
     report: dict
 
 
@@ -85,19 +86,19 @@ def redact_node(state: PipelineState) -> dict:
     # fraction too tight for its glyphs is the usual reason text survives, so
     # escalating the padding gives the retry something to actually change.
     retry_count = state["retry_count"]
-    redact_pdf(
+    applied_rects = redact_pdf(
         state["working_pdf_path"],
         output_path,
         state["flagged_spans"],
         bbox_padding=retry_count * BBOX_PADDING_PER_RETRY,
     )
 
-    return {"output_path": output_path, "retry_count": retry_count + 1}
+    return {"output_path": output_path, "retry_count": retry_count + 1, "redaction_rects": applied_rects}
 
 
 def verify_node(state: PipelineState) -> dict:
     originally_redacted_texts = [s.text for s in state["flagged_spans"]]
-    result = verify_redaction(state["output_path"], originally_redacted_texts)
+    result = verify_redaction(state["output_path"], originally_redacted_texts, redaction_rects=state.get("redaction_rects"))
     return {"verification_result": result}
 
 
