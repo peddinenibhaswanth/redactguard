@@ -1,0 +1,21 @@
+# GLiNER zero-shot local detection (app/detection/gliner_detector.py) - the
+# v2 alternative local detector. Install on top of requirements.txt, and only
+# if you want local detection:
+#
+#   pip install -r requirements.txt -r requirements-gliner.txt
+#
+# Kept separate because gliner pulls in torch + transformers (~2GB), which
+# blows the resource limit on free demo hosts and slows CI - exactly like
+# requirements-phase3.txt. Nothing in Phase 1/2, the API, the demo, or the
+# test suite imports it: the detector module lazy-loads and the eval harness
+# only touches it when --detector gliner is passed.
+#
+# tiktoken: required by the transformers slow-to-fast tokenizer conversion
+# chain for mdeberta-v3 (GLiNER's backbone) when sentencepiece's protobuf
+# schema mismatches - without it model loading dies with a ValueError.
+# protobuf>=6: the installed sentencepiece pb2 modules are generated with
+# protobuf 7.x gencode, which runtime 5.x refuses to load ("Runtime version
+# cannot be older than the linked gencode version").
+gliner>=0.2.7
+tiktoken>=0.7.0
+protobuf>=6.0
