@@ -48,10 +48,17 @@ def _audit_redaction_regions(output_path: str, redaction_rects: List[dict]) -> L
     """Geometric leftover audit. For every redaction rectangle, any character
     in the output whose centre point lies inside the rectangle is reported.
 
-    Centre-point testing is what makes this false-positive-free: characters
-    merely clipped by a widened retry box were either stripped by
-    apply_redactions themselves or legitimately survive with their centre
-    outside the rectangle."""
+    A character is reported only if nearly all of its box lies inside the
+    rectangle (overlap >= 0.9). This excludes edge-clipping fragments of
+    neighbouring
+    non-redacted words, which pymupdf 2.x leaves behind at rectangle borders
+    (observed overlap ~0.8 with centre inside but only a sliver of glyph
+    actually covered). Genuine leftovers - characters of the redacted span
+    itself - are fully contained by construction, since the rectangle was
+    built from their boxes. Tradeoff, disclosed: a PII character that is only
+    partially covered because the rectangle was too small is not flagged
+    here; that case is Tier 1 (string diff) or human-review territory.
+    Whitespace is never flagged - it has no glyph to leak."""
     by_page = {}
     for r in redaction_rects:
         by_page.setdefault(r["page_num"], []).append(fitz.Rect(r["bbox"]))
@@ -69,10 +76,15 @@ def _audit_redaction_regions(output_path: str, redaction_rects: List[dict]) -> L
                         for ch in span.get("chars", []):
                             c = fitz.Rect(ch["bbox"])
                             centre = fitz.Point((c.x0 + c.x1) / 2, (c.y0 + c.y1) / 2)
+                            if not ch["c"].strip():
+                                continue  # whitespace has no glyph - cannot visually leak
                             for rect in rects:
-                                if rect.contains(centre):
+                                inter = fitz.Rect(c) & rect
+                                char_area = max((c.x1 - c.x0) * (c.y1 - c.y0), 1e-9)
+                                overlap = (inter.width * inter.height) / char_area if not inter.is_empty else 0.0
+                                if overlap >= 0.9:
                                     leaks.append(
-                                        {"page_num": page_num, "char": ch["c"], "bbox": tuple(round(v, 2) for v in ch["bbox"])}
+                                        {"page_num": page_num, "char": ch["c"], "bbox": tuple(round(v, 2) for v in ch["bbox"]), "overlap": round(overlap, 3)}
                                     )
                                     break
     finally:
