@@ -1,0 +1,55 @@
+{
+  "before_validation_off": {
+    "name": {
+      "gt": 34,
+      "caught": 0
+    },
+    "pan": {
+      "gt": 17,
+      "caught": 17
+    },
+    "email": {
+      "gt": 17,
+      "caught": 17
+    },
+    "address": {
+      "gt": 21,
+      "caught": 0
+    },
+    "indirect_reference": {
+      "gt": 12,
+      "caught": 0
+    }
+  },
+  "after_validation_on": {
+    "name": {
+      "gt": 34,
+      "caught": 0
+    },
+    "pan": {
+      "gt": 17,
+      "caught": 17
+    },
+    "email": {
+      "gt": 17,
+      "caught": 17
+    },
+    "address": {
+      "gt": 21,
+      "caught": 0
+    },
+    "indirect_reference": {
+      "gt": 12,
+      "caught": 0
+    }
+  },
+  "prediction_counts_before": {
+    "email": 17,
+    "pan": 17
+  },
+  "prediction_counts_after": {
+    "email": 17,
+    "pan": 17
+  },
+  "lowconf_counts_after": {}
+}

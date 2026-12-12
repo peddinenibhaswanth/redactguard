@@ -1,0 +1,194 @@
+{
+  "timestamp": "2026-12-12T10:01:23",
+  "detector": "api",
+  "adapter_path": null,
+  "docs_dir": "data/heldout_docs",
+  "held_out_from_training": true,
+  "n_documents": 17,
+  "confidence_threshold": 0.7,
+  "detection": {
+    "precision": 0.819672131147541,
+    "recall": 0.9900990099009901,
+    "f1": 0.8968609865470852,
+    "tp": 100,
+    "fp": 22,
+    "fn": 1,
+    "human_review_rate": 0.7647058823529411
+  },
+  "detection_seconds_total": 172.5,
+  "detection_seconds_per_doc": 10.15,
+  "verification": null,
+  "per_doc_detection": [
+    {
+      "doc_id": "doc_000",
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "fp_texts": [
+        "the promoter\u2019s spouse"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_001",
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "fp_texts": [
+        "Plot No. 27, Greenfield Estate, Hyderabad 500084"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_002",
+      "tp": 6,
+      "fp": 3,
+      "fn": 0,
+      "fp_texts": [
+        "Arun Kumar Patel",
+        "Sunita R. Mehra",
+        "Nova Enterprises Private Limited"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_003",
+      "tp": 5,
+      "fp": 1,
+      "fn": 0,
+      "fp_texts": [
+        "Mr. Ramesh Sharma"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_004",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "fp_texts": [],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_005",
+      "tp": 5,
+      "fp": 2,
+      "fn": 1,
+      "fp_texts": [
+        "27 Oakwood Avenue, Delhi 110045",
+        "Mrs. Latha Reddy"
+      ],
+      "fn_texts": [
+        "12B, Crystal Tower, 4th Floor, MG Road, Bengaluru 560001"
+      ]
+    },
+    {
+      "doc_id": "doc_006",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "fp_texts": [],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_007",
+      "tp": 7,
+      "fp": 4,
+      "fn": 0,
+      "fp_texts": [
+        "Nisha Kapoor",
+        "Mrs. Lata Rao",
+        "45, Riverside Avenue, Bangalore - 560001",
+        "PAN number ABCDE1234F"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_008",
+      "tp": 6,
+      "fp": 3,
+      "fn": 0,
+      "fp_texts": [
+        "Arun Kumar Sharma",
+        "Leena Joshi",
+        "promoter's spouse"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_009",
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "fp_texts": [
+        "Mr. Ramesh Chandra"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_010",
+      "tp": 6,
+      "fp": 3,
+      "fn": 0,
+      "fp_texts": [
+        "Arun Mehta",
+        "Sonia Kapoor",
+        "Plot No. 78, Emerald Towers, Block B, Delhi, 110025, India"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_011",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "fp_texts": [],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_012",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "fp_texts": [],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_015",
+      "tp": 5,
+      "fp": 2,
+      "fn": 0,
+      "fp_texts": [
+        "Karan Mehta",
+        "Mrs. Leena Sharma"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_016",
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "fp_texts": [
+        "Suite 402, Emerald Plaza, 12th Avenue, Bangalore 560001, India"
+      ],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_018",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "fp_texts": [],
+      "fn_texts": []
+    },
+    {
+      "doc_id": "doc_019",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "fp_texts": [],
+      "fn_texts": []
+    }
+  ]
+}
