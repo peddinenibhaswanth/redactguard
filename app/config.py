@@ -60,3 +60,14 @@ _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCAL_ADAPTER_PATH = os.getenv(
     "LOCAL_ADAPTER_PATH", os.path.join(_REPO_ROOT, "phase3_finetune", "final_adapter")
 )
+
+# v2: schema-constrained decoding for the LLM detector. Default on. Exists so
+# the pre-structured-output code path stays reproducible for measurement
+# comparisons - set LLM_STRUCTURED_OUTPUT=false to reproduce the original
+# freeform-prompting behaviour.
+LLM_STRUCTURED_OUTPUT = os.getenv("LLM_STRUCTURED_OUTPUT", "true").lower() == "true"
+
+# v2 regex validation layer toggles. Default on. Exist for before/after
+# measurement of the checksum/context-gating changes, not for production use.
+REGEX_CHECKSUM_VALIDATION = os.getenv("REGEX_CHECKSUM_VALIDATION", "true").lower() == "true"
+REGEX_DOB_CONTEXT_GATING = os.getenv("REGEX_DOB_CONTEXT_GATING", "true").lower() == "true"
